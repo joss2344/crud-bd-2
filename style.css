@@ -1,0 +1,391 @@
+/* =================================================================== */
+/* --- 1. VARIABLES GLOBALES Y ESTILOS BASE (TEMA "TURBO BLUE") --- */
+/* =================================================================== */
+:root {
+    /* Paleta de Colores Inspirada en tu Logo */
+    --primary-color: #3b82f6; /* Azul vibrante principal */
+    --primary-hover: #2563eb; /* Azul más oscuro para hover */
+    
+    --background-color: #111827; /* Fondo principal (azul muy oscuro) */
+    --card-background: #1f2937;  /* Fondo de tarjetas y tablas (gris azulado) */
+    --sidebar-background: #0f172a; /* Barra lateral (el más oscuro) */
+    
+    --text-color: #e5e7eb;       /* Texto principal (casi blanco) */
+    --text-muted: #9ca3af;       /* Texto secundario y etiquetas (gris claro) */
+    --border-color: #374151;     /* Bordes sutiles */
+
+    /* Colores de Acento */
+    --danger-color: #ef4444;
+    --danger-hover: #dc2626;
+    --warning-color: #f59e0b;
+    --warning-hover: #d97706;
+
+    /* Sombra Profesional */
+    --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* =================================================================== */
+/* --- 2. LAYOUT PRINCIPAL (SIDEBAR Y CONTENIDO) --- */
+/* =================================================================== */
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: var(--sidebar-background);
+    color: var(--text-color);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--border-color);
+}
+
+.sidebar-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+}
+.sidebar-header img { width: 80px; margin-bottom: 10px; }
+.sidebar-header h2 { font-size: 1.2em; margin: 0; }
+
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+}
+.sidebar-nav a i { margin-right: 15px; width: 20px; font-size: 1.1em; }
+.sidebar-nav a:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+.sidebar-nav a.active {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: 600;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    text-align: center;
+    border-top: 1px solid var(--border-color);
+    padding-top: 20px;
+}
+.sidebar-footer .user-info { margin-bottom: 20px; color: var(--text-muted); }
+.sidebar-footer .logout-link { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+.sidebar-footer .logout-link:hover { color: white; }
+
+.main-content {
+    flex-grow: 1;
+    padding: 40px;
+    overflow-y: auto;
+}
+
+/* =================================================================== */
+/* --- 3. COMPONENTES REUTILIZABLES (BOTONES, TABLAS, FORMULARIOS) --- */
+/* =================================================================== */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+.header h1 { font-size: 2em; font-weight: 600; color: white; }
+
+.btn {
+    padding: 10px 20px; color: white !important; text-decoration: none;
+    border: none; border-radius: 8px; font-weight: 500; cursor: pointer;
+    transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+.btn-primary { background-color: var(--primary-color); }
+.btn-primary:hover { background-color: var(--primary-hover); }
+.btn-secondary {
+    background-color: var(--card-background);
+    color: var(--text-color) !important;
+    border: 1px solid var(--border-color);
+}
+.btn-secondary:hover {
+    background-color: #2c3a4a;
+    border-color: var(--primary-color);
+}
+.btn-edit { background-color: var(--warning-color); color: #1a202c !important; }
+.btn-edit:hover { background-color: var(--warning-hover); }
+.btn-delete { background-color: var(--danger-color); }
+.btn-delete:hover { background-color: var(--danger-hover); }
+
+table {
+    width: 100%; border-collapse: collapse; background-color: var(--card-background);
+    box-shadow: var(--card-shadow); border-radius: 8px; overflow: hidden;
+}
+table thead tr { background-color: var(--sidebar-background); color: white; text-align: left; font-weight: 600; }
+table th, table td { padding: 15px 20px; }
+table tbody tr { border-bottom: 1px solid var(--border-color); }
+table tbody tr:last-of-type { border-bottom: none; }
+table tbody tr:hover { background-color: #374151; }
+td.actions { display: flex; gap: 10px; }
+td.actions .btn { padding: 5px 10px; font-size: 0.9em; }
+
+.card {
+    background-color: var(--card-background); padding: 40px;
+    border-radius: 8px; box-shadow: var(--card-shadow);
+}
+.input-group { margin-bottom: 20px; }
+.input-group label { display: block; margin-bottom: 8px; font-weight: 500; color: var(--text-muted); }
+.input-group input, .input-group select {
+    width: 100%; padding: 12px; background-color: var(--background-color);
+    border: 1px solid var(--border-color); border-radius: 8px;
+    font-size: 1em; font-family: 'Poppins', sans-serif; color: var(--text-color);
+    transition: all 0.3s ease;
+}
+.input-group input:focus, .input-group select:focus {
+    outline: none; border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+}
+
+.phone-input-container { display: flex; }
+.phone-input-container select { width: 120px; border-top-right-radius: 0; border-bottom-right-radius: 0; border-right: none; }
+.phone-input-container input { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+
+.error-container {
+    background-color: rgba(239, 68, 68, 0.1); color: #fca5a5;
+    padding: 15px; border-radius: 8px; margin-bottom: 20px;
+    border: 1px solid var(--danger-color);
+}
+.error-container ul { margin-left: 20px; padding-left: 0; }
+
+.search-form { display: flex; gap: 5px; margin-left: auto; margin-right: 20px; }
+.search-form input[type="search"] {
+    padding: 10px; border: 1px solid var(--border-color); border-radius: 8px;
+    width: 300px; font-size: 0.9em; background-color: var(--background-color); color: var(--text-color);
+}
+
+/* =================================================================== */
+/* --- 4. PÁGINA DE LOGIN --- */
+/* =================================================================== */
+@keyframes drift {
+    from { background-position: 0 0, 25px 50px, 50px 100px; }
+    to   { background-position: 500px 1000px, 525px 1050px, 550px 1100px; }
+}
+
+.login-page-parts {
+    background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+    overflow: hidden; position: relative;
+    display: flex; justify-content: center; align-items: center; min-height: 100vh;
+}
+.login-page-parts::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 100%; height: 100%; z-index: 0;
+    background-image: 
+        url(../img/piston.png), url(../img/engranaje.png), url(../img/turbo.png);
+    background-size: 200px, 200px, 200px;
+    background-position: 0 0, 25px 50px, 50px 100px;
+    background-repeat: repeat;
+    animation: drift 60s linear infinite;
+    opacity: 0.06; 
+}
+
+.login-page {
+    display: flex; justify-content: center; align-items: center; min-height: 100vh;
+}
+.login-card {
+    width: 400px; text-align: center; z-index: 1;
+    background-color: rgba(31, 41, 55, 0.75);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+}
+.login-card .logo-container img { width: 100px; margin-bottom: 20px; }
+.login-card h2, .login-card h3 { color: white; }
+.login-card .input-group input {
+    background: rgba(17, 24, 39, 0.5); border-color: var(--border-color); color: white;
+}
+.login-card .input-group input::placeholder { color: var(--text-muted); }
+.login-card .error {
+    background-color: rgba(220, 53, 69, 0.2); color: #f8d7da; border-color: var(--danger-color);
+}
+
+.forgot-password-link { text-align: center; margin-top: 15px; }
+.forgot-password-link a { color: var(--text-muted); font-size: 0.9em; text-decoration: none; }
+.forgot-password-link a:hover { text-decoration: underline; color: white; }
+
+/* =================================================================== */
+/* --- 5. ESTILOS DE LIBRERÍAS EXTERNAS --- */
+/* =================================================================== */
+/* ESTILOS PARA SweetAlert2 PERSONALIZADOS CON TU TEMA */
+.swal2-popup {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--card-background);
+    color: var(--text-color) !important;
+}
+.swal2-title {
+    color: white !important;
+}
+.swal2-html-container {
+    color: var(--text-color) !important;
+}
+.swal2-text {
+    color: var(--text-color) !important;
+}
+
+.swal2-confirm { background-color: var(--primary-color) !important; }
+.swal2-cancel { background-color: var(--secondary-color) !important; }
+
+/* CLASE PARA FORZAR COLOR EN EL TÍTULO DEL TOAST (Mantenida como respaldo/extra) */
+.swal2-title-custom-color {
+    color: var(--text-muted) !important; /* CAMBIO: de 'white' a 'var(--text-muted)' para que sea visible en fondos claros */
+    font-size: 1.1em !important;
+    font-weight: 600 !important;
+}
+
+/* --- ESTILOS PARA EL NUEVO DASHBOARD --- */
+.kpi-cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.sidebar-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    margin-bottom: 5px;
+    color: var(--text-muted);
+    font-size: 1em;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.sidebar-item i {
+    font-size: 1.2em;
+    width: 30px;
+    text-align: center;
+}
+
+.sidebar-item span {
+    flex-grow: 1;
+}
+
+.sidebar-item:hover {
+    background-color: rgba(var(--primary-color-rgb), 0.1);
+    color: var(--text-color);
+}
+
+.sidebar-item.active {
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    box-shadow: var(--card-shadow);
+}
+
+.kpi-card {
+    background-color: var(--card-background);
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: var(--card-shadow);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.kpi-icon {
+    font-size: 2.5em;
+    color: var(--text-muted);
+}
+
+.kpi-text .kpi-value {
+    font-size: 2em;
+    font-weight: 600;
+    display: block;
+    line-height: 1;
+}
+
+.kpi-text .kpi-label {
+    font-size: 1em;
+    color: var(--text-muted);
+}
+
+.dashboard-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.chart-container {
+    height: 400px;
+    padding: 30px;
+}
+.chart-container h3 {
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.activity-container h3 {
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.activity-list {
+    list-style: none;
+    padding: 0;
+}
+
+.activity-list li {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+.activity-list li:last-child {
+    border-bottom: none;
+}
+
+.activity-icon {
+    background-color: rgba(59, 130, 246, 0.1);
+    color: var(--primary-color);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2em;
+}
+
+.activity-text strong {
+    font-weight: 500;
+}
+.activity-text span {
+    display: block;
+    font-size: 0.9em;
+    color: var(--text-muted);
+}
+.activity-time {
+    margin-left: auto;
+    font-size: 0.9em;
+    color: var(--text-muted);
+}
